@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旧物改造指南 - Creative Guide for Upcycling</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <h1>♻️ 旧物改造指南</h1>
+        </div>
+        <nav class="nav">
+            <button class="nav-btn active" data-section="home">首页</button>
+            <button class="nav-btn" data-section="recognition">类型识别</button>
+            <button class="nav-btn" data-section="tutorials">改造教程</button>
+            <button class="nav-btn" data-section="community">成果分享</button>
+            <button class="nav-btn" data-section="materials">材料推荐</button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- 首页 -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2>让旧物焕发新生</h2>
+                <p>探索创意改造，让每一件旧物都找到新的价值</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card" data-section="recognition">
+                    <div class="feature-icon">📷</div>
+                    <h3>旧物类型识别</h3>
+                    <p>拍摄旧物，智能识别并匹配改造方向</p>
+                </div>
+                <div class="feature-card" data-section="tutorials">
+                    <div class="feature-icon">📚</div>
+                    <h3>简易改造教程</h3>
+                    <p>图文+短视频，步骤易懂，无需专业工具</p>
+                </div>
+                <div class="feature-card" data-section="community">
+                    <div class="feature-icon">🌟</div>
+                    <h3>改造成果分享</h3>
+                    <p>发布作品，互相点评借鉴</p>
+                </div>
+                <div class="feature-card" data-section="materials">
+                    <div class="feature-icon">🛒</div>
+                    <h3>改造材料推荐</h3>
+                    <p>推荐适配材料，支持简单采购</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 旧物类型识别 -->
+        <section id="recognition" class="section">
+            <div class="section-header">
+                <h2>旧物类型识别</h2>
+                <p>拍摄或上传旧物照片，获取改造建议</p>
+            </div>
+            <div class="recognition-container">
+                <div class="camera-area">
+                    <div class="camera-placeholder" id="camera-preview">
+                        <span>点击上传或拍摄照片</span>
+                    </div>
+                    <div class="camera-controls">
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                        <button id="upload-btn" class="btn btn-primary">选择图片</button>
+                        <button id="camera-btn" class="btn btn-secondary">使用相机</button>
+                    </div>
+                </div>
+                <div class="result-area" id="result-area" style="display: none;">
+                    <h3>识别结果</h3>
+                    <div class="identified-item">
+                        <span id="item-name">--</span>
+                        <span id="item-confidence" class="confidence">置信度: --</span>
+                    </div>
+                    <h4>推荐改造方向：</h4>
+                    <div class="suggestions" id="suggestions">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 改造教程 -->
+        <section id="tutorials" class="section">
+            <div class="section-header">
+                <h2>简易改造教程</h2>
+                <p>学习如何将旧物改造成实用艺术品</p>
+            </div>
+            <div class="filter-bar">
+                <select id="category-filter" class="filter-select">
+                    <option value="all">全部类型</option>
+                    <option value="wood">木质家具</option>
+                    <option value="textile">纺织品</option>
+                    <option value="glass">玻璃制品</option>
+                    <option value="plastic">塑料制品</option>
+                    <option value="metal">金属制品</option>
+                </select>
+                <div class="search-box">
+                    <input type="text" id="tutorial-search" placeholder="搜索教程...">
+                </div>
+            </div>
+            <div class="tutorial-grid" id="tutorial-grid">
+            </div>
+        </section>
+
+        <!-- 改造成果分享 -->
+        <section id="community" class="section">
+            <div class="section-header">
+                <h2>改造成果分享</h2>
+                <p>分享你的创意，与其他改造爱好者交流</p>
+                <button id="create-post-btn" class="btn btn-primary">发布作品</button>
+            </div>
+            <div class="post-create" id="post-create" style="display: none;">
+                <h3>发布新作品</h3>
+                <form id="post-form">
+                    <div class="form-group">
+                        <label>作品标题</label>
+                        <input type="text" id="post-title" placeholder="给你的作品起个名字">
+                    </div>
+                    <div class="form-group">
+                        <label>改造物品</label>
+                        <select id="post-item-type">
+                            <option value="">选择改造物品类型</option>
+                            <option value="wood">木质家具</option>
+                            <option value="textile">纺织品</option>
+                            <option value="glass">玻璃制品</option>
+                            <option value="plastic">塑料制品</option>
+                            <option value="metal">金属制品</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>上传图片</label>
+                        <input type="file" id="post-image" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label>作品描述</label>
+                        <textarea id="post-description" placeholder="分享你的改造心得..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">发布</button>
+                        <button type="button" id="cancel-post" class="btn btn-secondary">取消</button>
+                    </div>
+                </form>
+            </div>
+            <div class="posts-grid" id="posts-grid">
+            </div>
+        </section>
+
+        <!-- 改造材料推荐 -->
+        <section id="materials" class="section">
+            <div class="section-header">
+                <h2>改造材料推荐</h2>
+                <p>找到适合你改造项目的材料和工具</p>
+            </div>
+            <div class="filter-bar">
+                <select id="material-category" class="filter-select">
+                    <option value="all">全部材料</option>
+                    <option value="paint">颜料涂料</option>
+                    <option value="fabric">布料针线</option>
+                    <option value="tools">工具配件</option>
+                    <option value="adhesive">粘合剂</option>
+                    <option value="decorative">装饰材料</option>
+                </select>
+                <div class="cart-summary">
+                    <span id="cart-count">购物车: 0 件</span>
+                    <button id="view-cart-btn" class="btn btn-secondary">查看购物车</button>
+                </div>
+            </div>
+            <div class="materials-grid" id="materials-grid">
+            </div>
+        </section>
+    </main>
+
+    <!-- 教程详情模态框 -->
+    <div id="tutorial-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="tutorial-detail">
+            </div>
+        </div>
+    </div>
+
+    <!-- 帖子详情模态框 -->
+    <div id="post-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="post-detail">
+            </div>
+        </div>
+    </div>
+
+    <!-- 购物车模态框 -->
+    <div id="cart-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>购物车</h3>
+            <div id="cart-items">
+            </div>
+            <div class="cart-total">
+                <strong>总计: <span id="cart-total-price">¥0.00</span></strong>
+            </div>
+            <button id="checkout-btn" class="btn btn-primary">结算</button>
+        </div>
+    </div>
+
+    <script src="js/data/mockData.js"></script>
+    <script src="js/modules/recognition.js"></script>
+    <script src="js/modules/tutorials.js"></script>
+    <script src="js/modules/community.js"></script>
+    <script src="js/modules/materials.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
